@@ -39,12 +39,18 @@ const Upload = () => {
 
   return (
     <>
-      <h1>Upload</h1>
+      <h1 className="text-3xl font-bold my-5">Upload</h1>
 
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={handleSubmit}
+        className="bg-[#666666] p-6 rounded-lg max-w-lg space-y-4"
+      >
         <div>
-          <label htmlFor="title">Title</label>
+          <label className="block font-bold mb-2" htmlFor="title">
+            Title
+          </label>
           <input
+            className="w-full bg-white text-black border rounded-md p-2"
             name="title"
             type="text"
             id="title"
@@ -54,8 +60,11 @@ const Upload = () => {
         </div>
 
         <div>
-          <label htmlFor="description">Description</label>
+          <label className="block font-bold mb-2" htmlFor="description">
+            Description
+          </label>
           <textarea
+            className="w-full bg-white text-black border rounded-md p-2"
             name="description"
             rows={5}
             id="description"
@@ -65,8 +74,11 @@ const Upload = () => {
         </div>
 
         <div>
-          <label htmlFor="file">File</label>
+          <label className="block font-bold mb-2" htmlFor="file">
+            File
+          </label>
           <input
+            className="w-full bg-[#454545] p-2 rounded-md cursor-pointer"
             name="file"
             type="file"
             id="file"
@@ -76,10 +88,18 @@ const Upload = () => {
         </div>
 
         {file && file.type.startsWith('image/') && (
-          <img src={URL.createObjectURL(file)} alt="preview" width="200" />
+          <img
+            src={URL.createObjectURL(file)}
+            alt="preview"
+            className="w-48 rounded-lg"
+          />
         )}
 
-        <button type="submit" disabled={!file || inputs.title.length <= 3}>
+        <button
+          type="submit"
+          disabled={!file || inputs.title.length <= 3}
+          className="bg-[#bdefff] text-black px-5 py-2 rounded-md cursor-pointer hover:bg-[#79d7f5] disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           Upload
         </button>
       </form>

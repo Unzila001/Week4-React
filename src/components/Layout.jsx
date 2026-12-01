@@ -14,8 +14,8 @@ const Layout = () => {
       <header>
         <h1>My Super Media App</h1>
       </header>
-      <nav>
-        <ul>
+      <nav className="bg-[#666666] p-5">
+        <ul className="flex justify-end gap-8 list-none *:font-bold *:text-white *:hover:text-[#bdefff]">
           <li>
             <Link to="/">Home</Link>
           </li>

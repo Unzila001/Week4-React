@@ -45,11 +45,41 @@ const useMedia = () => {
     );
   };
 
+  const deleteMedia = async (id, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/media/' + id,
+      fetchOptions,
+    );
+  };
+
+  const modifyMedia = async (id, inputs, token) => {
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(inputs),
+    };
+
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/media/' + id,
+      fetchOptions,
+    );
+  };
+
   useEffect(() => {
     getMedia();
   }, []);
 
-  return {mediaArray, postMedia};
+  return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
 const useAuthentication = () => {
@@ -131,4 +161,62 @@ const useFile = () => {
   return {postFile};
 };
 
-export {useMedia, useAuthentication, useUser, useFile};
+const useLike = () => {
+  const postLike = async (mediaId, token) => {
+    const fetchOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({media_id: mediaId}),
+    };
+
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes',
+      fetchOptions,
+    );
+  };
+
+  const deleteLike = async (likeId, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes/' + likeId,
+      fetchOptions,
+    );
+  };
+
+  const getLikeCountByMediaId = async (mediaId) => {
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes/count/' + mediaId,
+    );
+  };
+
+  const getLikeByUser = async (mediaId, token) => {
+    const fetchOptions = {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    };
+
+    return await fetchData(
+      import.meta.env.VITE_MEDIA_API + '/likes/bymedia/user/' + mediaId,
+      fetchOptions,
+    );
+  };
+
+  return {
+    postLike,
+    deleteLike,
+    getLikeCountByMediaId,
+    getLikeByUser,
+  };
+};
+
+export {useMedia, useAuthentication, useUser, useFile, useLike};

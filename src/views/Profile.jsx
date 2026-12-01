@@ -24,11 +24,11 @@ const Profile = () => {
 
   return (
     <>
-      <h1>Profile</h1>
+      <h1 className="text-3xl font-bold my-5">Profile</h1>
       {user && (
-        <div>
-          <p>Username: {user.username}</p>
-          <p>Email: {user.email}</p>
+        <div className="bg-[#666666] p-6 rounded-lg max-w-md">
+          <p className="text-lg mb-3">Username: {user.username}</p>
+          <p className="text-lg">Email: {user.email}</p>
         </div>
       )}
     </>
